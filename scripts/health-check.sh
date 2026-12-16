@@ -9,3 +9,10 @@ if systemctl is-active --quiet nginx; then
 else
   echo "Nginx: down"
 fi
+
+CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+if [ "$CODE" = "___" ]; then
+  echo "Website: OK ($CODE)"
+else
+  echo "Website: FAIL ($CODE)"
+fi
