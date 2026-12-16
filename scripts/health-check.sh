@@ -11,7 +11,7 @@ else
 fi
 
 CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
-if [ "$CODE" = "___" ]; then
+if [ "$CODE" = "200" ]; then
   echo "Website: OK ($CODE)"
 else
   echo "Website: FAIL ($CODE)"
