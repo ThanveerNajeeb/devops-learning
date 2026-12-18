@@ -5,6 +5,13 @@ echo "Time: $(date)"
 STATUS=0
 DISK=$(df -h / | awk 'NR==2 {print $5}')
 echo "Disk used: $DISK"
+DISK_NUM=${DISK%\%}
+if [ "$DISK_NUM" -gt 80 ]; then
+  echo "Disk: WARNING (over 80%)"
+  STATUS=1
+else
+  echo "Disk: OK"
+fi
 if systemctl is-active --quiet nginx; then
   echo "Nginx: running"
 else
